@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Боец ID — платформа спортивных профилей, статистики и видео бойцов.">
+<title>Боец ID — твоя спортивная история</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1c1c1c;--text:#f5f5f5;--muted:#a5a5a5;--red:#e32636;--line:#292929}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:23px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--red)}nav{display:flex;gap:26px;color:#d0d0d0;font-size:14px}nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:7px;padding:13px 20px;background:var(--red);color:white;font-weight:800;cursor:pointer;transition:.2s}.btn:hover{background:#bd1c2a;transform:translateY(-1px)}.btn.secondary{background:transparent;border:1px solid #555}.btn.secondary:hover{border-color:var(--red);color:#fff}
+.hero{padding:90px 0 78px;background:radial-gradient(ellipse at 80% 30%,rgba(227,38,54,.18),transparent 40%),linear-gradient(120deg,#0b0b0b,#101010)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px}.eyebrow{color:var(--red);font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-3px;margin:18px 0}.hero h1 span{color:var(--red)}.hero p{color:#bcbcbc;max-width:560px;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-card{min-height:360px;border:1px solid #353535;border-radius:18px;padding:28px;background:linear-gradient(145deg,#222,#101010);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.hero-card:after{content:"";position:absolute;width:270px;height:270px;border:38px solid rgba(227,38,54,.14);border-radius:50%;right:-80px;top:20px}.card-top,.fighter-mark,.stats{position:relative;z-index:1}.fighter-mark{font-size:100px;font-weight:1000;line-height:1;letter-spacing:-9px;color:#eee}.fighter-mark span{color:var(--red)}.stats{display:flex;gap:26px}.stats b{font-size:25px;display:block}.stats small{color:var(--muted)}
+section{padding:75px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(28px,4vw,42px);margin:5px 0 0;letter-spacing:-1.5px}.muted{color:var(--muted)}
+.searchbar{display:flex;gap:10px;margin:22px 0 26px}.searchbar input,.field input,.field select,.field textarea{width:100%;background:#101010;color:#fff;border:1px solid #383838;border-radius:7px;padding:14px;font:inherit;outline:none}.searchbar input:focus,.field input:focus{border-color:var(--red)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}.chip{padding:8px 14px;border:1px solid #373737;border-radius:30px;background:transparent;color:#ddd;cursor:pointer}.chip.active,.chip:hover{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.fighter{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}.fighter:hover{transform:translateY(-4px);border-color:#555}.fighter-art{height:170px;background:linear-gradient(135deg,#242424,#111);display:flex;align-items:center;justify-content:center;font-size:65px;font-weight:900;color:#444;position:relative}.fighter-art:after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--red)}.fighter-body{padding:19px}.fighter-body h3{margin:0 0 5px;font-size:20px}.tag{display:inline-block;color:#ff6b76;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:900}.record{display:flex;gap:18px;margin:17px 0;color:#bbb;font-size:13px}.record b{color:#fff;font-size:18px;display:block}.fighter-body .btn{width:100%;padding:10px}
+.features{background:#101010}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:25px;background:#171717;border:1px solid #292929;border-radius:12px}.icon{width:42px;height:42px;border-radius:9px;background:rgba(227,38,54,.15);color:#ff5967;display:grid;place-items:center;font-size:21px}.feature h3{margin:16px 0 7px}.feature p{margin:0;color:var(--muted);font-size:14px}
+.cta{background:linear-gradient(110deg,#8e101c,#e32636);border-radius:16px;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{margin:0;font-size:clamp(25px,4vw,38px)}.cta p{margin:8px 0 0;color:#ffe1e3}.cta .btn{background:#fff;color:#111;white-space:nowrap}
+footer{padding:30px 0;border-top:1px solid var(--line);color:#888;font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.78);padding:20px;overflow:auto}.modal.show{display:grid;place-items:center}.modal-box{width:min(520px,100%);background:#151515;border:1px solid #333;border-radius:14px;padding:26px;position:relative}.modal-box h2{margin-top:0}.close{position:absolute;right:17px;top:12px;background:none;border:0;color:#aaa;font-size:27px;cursor:pointer}.field{margin:13px 0}.field label{display:block;font-size:13px;color:#bbb;margin-bottom:6px}.field textarea{min-height:80px;resize:vertical}.empty{padding:30px;text-align:center;color:#aaa;display:none}
+@media(max-width:800px){nav{display:none}.hero-grid{grid-template-columns:1fr}.hero{padding:65px 0}.hero-card{min-height:280px}.grid,.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid,.feature-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.searchbar{flex-direction:column}.cta{align-items:start;flex-direction:column}.hero h1{letter-spacing:-2px}.fighter-art{height:140px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#">БОЕЦ<span>ID</span></a>
+<nav><a href="#fighters">Бойцы</a><a href="#about">О платформе</a><a href="#features">Возможности</a><a href="#contacts">Контакты</a></nav>
+<button class="btn" onclick="openModal()">Создать профиль</button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+<div><div class="eyebrow">Твоя карьера начинается здесь</div><h1>ТВОЙ ПУТЬ.<br><span>ТВОЯ</span> ИСТОРИЯ.</h1>
+<p>Боец ID — цифровая платформа, где спортсмены создают своё портфолио, показывают достижения и становятся заметнее для тренеров, клубов и спортивных партнёров.</p>
+<div class="actions"><a class="btn" href="#fighters">Найти бойца</a><button class="btn secondary" onclick="openModal()">Создать профиль</button></div></div>
+<div class="hero-card"><div class="card-top"><span class="eyebrow">Fighter identity platform</span></div><div class="fighter-mark">БОЕЦ<span>ID</span></div><div class="stats"><div><b>01</b><small>Твой профиль</small></div><div><b>24/7</b><small>Доступ онлайн</small></div><div><b>∞</b><small>Новые возможности</small></div></div></div>
+</div></section>
+
+<section id="fighters"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Каталог спортсменов</div><h2>Найди своего бойца</h2><div class="muted">Примеры профилей платформы</div></div><button class="btn" onclick="openModal()">Добавить себя</button></div>
+<div class="searchbar"><input id="search" type="search" placeholder="Поиск по имени или виду спорта..." oninput="filterFighters()"><button class="btn" onclick="filterFighters()">Поиск</button></div>
+<div class="filters"><button class="chip active" data-filter="Все" onclick="setFilter(this)">Все</button><button class="chip" data-filter="Бокс" onclick="setFilter(this)">Бокс</button><button class="chip" data-filter="MMA" onclick="setFilter(this)">MMA</button><button class="chip" data-filter="Кикбоксинг" onclick="setFilter(this)">Кикбоксинг</button></div>
+<div class="grid" id="fighterGrid">
+<article class="fighter" data-sport="Бокс" data-name="Александр Волков"><div class="fighter-art">AV</div><div class="fighter-body"><span class="tag">Бокс · 71 кг</span><h3>Александр Волков</h3><div class="muted">Екатеринбург</div><div class="record"><div><b>12</b>Победы</div><div><b>2</b>Поражения</div><div><b>8</b>Нокауты</div></div><button class="btn secondary" onclick="showProfile('Александр Волков','Бокс · 71 кг','12 побед · 2 поражения · 8 нокаутов')">Открыть профиль</button></div></article>
+<article class="fighter" data-sport="MMA" data-name="Дамир Саидов"><div class="fighter-art">DS</div><div class="fighter-body"><span class="tag">MMA ·  lightweight</span><h3>Дамир Саидов</h3><div class="muted">Москва</div><div class="record"><div><b>9</b>Победы</div><div><b>1</b>Поражение</div><div><b>5</b>Финиши</div></div><button class="btn secondary" onclick="showProfile('Дамир Саидов','MMA · Lightweight','9 побед · 1 поражение · 5 финишей')">Открыть профиль</button></div></article>
+<article class="fighter" data-sport="Кикбоксинг" data-name="Тимур Алиев"><div class="fighter-art">TA</div><div class="fighter-body"><span class="tag">Кикбоксинг · 67 кг</span><h3>Тимур Алиев</h3><div class="muted">Казань</div><div class="record"><div><b>18</b>Победы</div><div><b>3</b>Поражения</div><div><b>6</b>Титулы</div></div><button class="btn secondary" onclick="showProfile('Тимур Алиев','Кикбоксинг · 67 кг','18 побед · 3 поражения · 6 титулов')">Открыть профиль</button></div></article>
+</div><div class="empty" id="empty">Ничего не найдено. Попробуйте изменить запрос.</div>
+</div></section>
+
+<section class="features" id="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">О проекте</div><h2>Спортивная карьера — в одном профиле</h2></div></div><p class="muted" style="max-width:760px">«Боец ID» помогает собрать спортивную историю в одном месте: от первых соревнований до профессиональных выступлений. Платформа задумана как удобная точка знакомства спортсменов с тренерами, клубами, менеджерами и потенциальными спонсорами.</p></div></section>
+<section id="features"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Возможности</div><h2>Всё важное о бойце</h2></div></div><div class="feature-grid">
+<div class="feature"><div class="icon">◉</div><h3>Личный профиль</h3><p>Фотография, биография, вид спорта, весовая категория и контактная информация.</p></div>
+<div class="feature"><div class="icon">▤</div><h3>Статистика и достижения</h3><p>Результаты поединков, рекорды, турниры, награды и спортивные звания.</p></div>
+<div class="feature"><div class="icon">▶</div><h3>Видео выступлений</h3><p>Портфолио из боёв и тренировок, которое помогает показать свой уровень.</p></div>
+<div class="feature"><div class="icon">⌕</div><h3>Умный поиск</h3><p>Поиск спортсменов по имени, дисциплине, городу и весовой категории.</p></div>
+<div class="feature"><div class="icon">♧</div><h3>Тренеры и клубы</h3><p>Возможность находить спортивные команды и специалистов.</p></div>
+<div class="feature"><div class="icon">✦</div><h3>Новые возможности</h3><p>Площадка для профессиональных контактов и развития спортивной карьеры.</p></div>
+</div></div></section>
+<section id="contacts"><div class="wrap"><div class="cta"><div><h2>Создай свой профиль бойца</h2><p>Расскажи о себе. Покажи свой путь. Заявите о себе в спорте.</p></div><button class="btn" onclick="openModal()">Зарегистрироваться</button></div></div></section>
+</main>
+<footer><div class="wrap footer-row"><div><b>БОЕЦ<span style="color:var(--red)">ID</span></b> — платформа спортивных профилей</div><div>© 2026 Боец ID. Концепт сайта.</div></div></footer>
+
+<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><h2>Создать профиль</h2><p class="muted">Заполните основные данные спортсмена.</p>
+<form id="profileForm" onsubmit="submitProfile(event)">
+<div class="field"><label>Имя и фамилия</label><input required id="pname" placeholder="Например, Иван Иванов"></div>
+<div class="field"><label>Вид спорта</label><select id="psport"><option>Бокс</option><option>MMA</option><option>Кикбоксинг</option><option>Другое</option></select></div>
+<div class="field"><label>Весовая категория</label><input id="pweight" placeholder="Например, 71 кг"></div>
+<div class="field"><label>Город</label><input id="pcity" placeholder="Ваш город"></div>
+<div class="field"><label>Спортивные достижения</label><textarea id="pachievements" placeholder="Победы, турниры, звания..."></textarea></div>
+<button class="btn" type="submit" style="width:100%">Отправить заявку</button>
+</form><p class="muted" style="font-size:12px">Демонстрационная форма: данные добавляются только в текущем браузере и не отправляются на сервер.</p></div></div>
+<div class="modal" id="profileModal"><div class="modal-box"><button class="close" onclick="document.getElementById('profileModal').classList.remove('show')">×</button><div class="eyebrow">Профиль спортсмена</div><h2 id="profileName"></h2><p class="muted" id="profileSport"></p><p id="profileRecord"></p><button class="btn secondary" onclick="document.getElementById('profileModal').classList.remove('show')">Закрыть</button></div></div>
+<script>
+let currentFilter='Все';
+function openModal(){document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function setFilter(btn){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');currentFilter=btn.dataset.filter;filterFighters()}
+function filterFighters(){let q=document.getElementById('search').value.toLowerCase();let cards=[...document.querySelectorAll('#fighterGrid .fighter')];let count=0;cards.forEach(c=>{let ok=(currentFilter==='Все'||c.dataset.sport===currentFilter)&&(c.dataset.name.toLowerCase().includes(q)||c.dataset.sport.toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok)count++});document.getElementById('empty').style.display=count?'none':'block'}
+function showProfile(name,sport,record){document.getElementById('profileName').textContent=name;document.getElementById('profileSport').textContent=sport;document.getElementById('profileRecord').textContent=record;document.getElementById('profileModal').classList.add('show')}
+function submitProfile(e){e.preventDefault();let name=document.getElementById('pname').value;let sport=document.getElementById('psport').value;let weight=document.getElementById('pweight').value;let city=document.getElementById('pcity').value;let ach=document.getElementById('pachievements').value;let initials=name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();let card=document.createElement('article');card.className='fighter';card.dataset.sport=sport;card.dataset.name=name;card.innerHTML=`<div class="fighter-art">${initials}</div><div class="fighter-body"><span class="tag">${sport} · ${weight||'категория не указана'}</span><h3></h3><div class="muted"></div><p class="muted"></p><button class="btn secondary">Открыть профиль</button></div>`;card.querySelector('h3').textContent=name;card.querySelector('.muted').textContent=city;card.querySelector('p').textContent=ach;card.querySelector('button').onclick=()=>showProfile(name,sport+' · '+weight,ach||'Достижения пока не указаны');document.getElementById('fighterGrid').prepend(card);document.getElementById('profileForm').reset();closeModal();alert('Профиль добавлен в демонстрационный каталог!');filterFighters()}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+</script>
+</body></html>
